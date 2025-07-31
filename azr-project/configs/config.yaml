@@ -1,0 +1,84 @@
+# AZR Configuration File
+
+# Model Configuration
+model:
+  name: "Qwen/Qwen2.5-7B-Instruct"
+  device: null  # Auto-detect
+  load_in_8bit: false
+  load_in_4bit: false
+  trust_remote_code: true
+  cache_dir: "./cache/models"
+
+# Training Configuration
+training:
+  max_steps: 1000
+  buffer_size: 10000
+  tasks_per_proposal: 10
+  tasks_per_solve_batch: 20
+  min_tasks_for_update: 50
+  
+  # Intervals
+  log_interval: 10
+  eval_interval: 100
+  propose_interval: 5
+  buffer_save_interval: 100
+  
+  # Sampling and management
+  sampling_strategy: "diverse"
+  max_task_age: 3600.0
+  min_task_quality: 0.1
+  
+  # Paths
+  checkpoint_dir: "./checkpoints"
+  buffer_save_path: "./data/task_buffer.json"
+  
+  # Early stopping
+  early_stopping: true
+  early_stopping_patience: 5
+  early_stopping_threshold: 0.01
+
+# RL Training Configuration
+rl_training:
+  learning_rate: 1e-5
+  weight_decay: 0.01
+  batch_size: 4
+  max_grad_norm: 1.0
+
+# Proposer Configuration
+proposer:
+  temperature: 0.8
+  top_p: 0.9
+  max_tokens: 512
+
+# Solver Configuration
+solver:
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 512
+
+# Reward System Configuration
+rewards:
+  learnability_weight: 1.0
+  accuracy_weight: 1.0
+  
+  learnability:
+    learning_window: 10
+    difficulty_weight: 0.3
+    novelty_weight: 0.2
+    progress_weight: 0.5
+  
+  accuracy:
+    correctness_weight: 0.7
+    reasoning_weight: 0.2
+    efficiency_weight: 0.1
+
+# Evaluation Configuration
+evaluation:
+  num_eval_tasks: 100
+  eval_task_types: ["deduction", "abduction", "induction"]
+
+# Logging and Tracking
+use_wandb: true
+wandb_project: "azr-training"
+wandb_entity: null  # Set your wandb entity
+log_level: "INFO"
